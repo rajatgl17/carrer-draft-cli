@@ -110,4 +110,5 @@ data/
 
 # ---------- Other ----------
 .sdkmanrc
-.codegraph
+.codegraph/
+.tools/

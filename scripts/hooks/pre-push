@@ -1,0 +1,62 @@
+#!/bin/sh
+
+echo "🔍 Running gitleaks scan before push..."
+
+VERSION="8.28.0"
+OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+ARCH=$(uname -m)
+
+# Map architecture
+case $ARCH in
+  x86_64) ARCH="x64" ;;
+  arm64) ARCH="arm64" ;;
+esac
+
+# Where to keep gitleaks
+TOOLS_DIR="./.tools"
+GITLEAKS_BIN="$TOOLS_DIR/gitleaks"
+
+# Download if missing
+if [ ! -x "$GITLEAKS_BIN" ]; then
+  echo "⚠️ Gitleaks not found. Downloading version $VERSION..."
+  mkdir -p "$TOOLS_DIR"
+
+  # Detect if macOS (Darwin) needs zip
+  if [ "$OS" = "darwin" ]; then
+    FILE="gitleaks_${VERSION}_${OS}_${ARCH}.tar.gz"
+  else
+    FILE="gitleaks_${VERSION}_${OS}_${ARCH}.tar.gz"
+  fi
+
+  URL="https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/${FILE}"
+
+  echo "⬇️ Fetching from $URL"
+  curl -sL "$URL" -o "$TOOLS_DIR/$FILE"
+
+  # Extract
+  tar -xzf "$TOOLS_DIR/$FILE" -C "$TOOLS_DIR"
+  rm "$TOOLS_DIR/$FILE"
+fi
+
+#Run scan
+"$GITLEAKS_BIN" dir . --no-banner --redact=100 --verbose
+RESULT=$?
+
+if [ $RESULT -ne 0 ]; then
+  echo "❌ Gitleaks found sensitive info. Push rejected."
+  exit 1
+else
+  echo "✅ No leaks detected."
+fi
+
+echo "🔍 Running Maven verify before push..."
+mvn clean verify
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+  echo "❌ Maven verify failed. Push aborted."
+  exit 1
+fi
+
+echo "✅ Maven verify passed. Proceeding with push..."
+exit 0
