@@ -30,7 +30,7 @@ public class LLMSetupCommand {
     private final ChatSession session;
     private final ChatMemory chatMemory;
 
-    @Command(name = "llm-setup",
+    @Command(name = "setup",
             description = "Configure application against an OpenAI-compatible endpoint and validate it")
     public String setup() {
         ComponentContext<?> ctx = flowBuilderProvider.getObject()
@@ -86,7 +86,7 @@ public class LLMSetupCommand {
         }
     }
 
-    @Command(name = "llm-validate",
+    @Command(name = "setup-validate",
             description = "Validate if LLM is configured and working")
     public String validate() {
         if (!session.isConfigured()) {

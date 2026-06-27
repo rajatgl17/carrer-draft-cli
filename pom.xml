@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>in.rajatgl17</groupId>
 	<artifactId>carrer-draft-cli</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.9-beta</version>
 
 	<properties>
 		<java.version>25</java.version>
