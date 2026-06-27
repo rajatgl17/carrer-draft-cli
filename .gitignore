@@ -1,0 +1,109 @@
+# ---------- Java / Maven ----------
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper jar is usually committed, so do NOT ignore:
+# .mvn/wrapper/maven-wrapper.jar
+
+# Maven build/release files
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Maven local repo if created inside project
+.m2/
+
+# ---------- Spring Boot ----------
+logs/
+*.log
+application-local.yml
+application-local.yaml
+application-dev-local.yml
+application-dev-local.yaml
+application-*.local.yml
+application-*.local.yaml
+
+# Env files / secrets
+.env
+.env.*
+!.env.example
+
+# Spring Boot generated files
+spring.log
+
+# ---------- Spring AI / AI configs ----------
+# Keep API keys and model/provider credentials out of git
+*.key
+*.pem
+*.p12
+*.jks
+secrets/
+credentials/
+openai.properties
+azure-openai.properties
+spring-ai.properties
+
+# Vector DB / embedding stores if local
+.vectorstore/
+chroma/
+qdrant_storage/
+milvus/
+weaviate/
+pgvector-data/
+
+# Local model/cache artifacts
+models/
+ollama/
+*.gguf
+*.bin
+
+# ---------- IntelliJ IDEA ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Keep shared IntelliJ run configurations only if your team wants them
+# !.idea/runConfigurations/
+
+# ---------- Cursor ----------
+.cursor/
+.cursorignore
+.cursorindexingignore
+
+# ---------- VS Code, optional ----------
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Temporary files ----------
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+tmp/
+temp/
+
+# ---------- Test / coverage ----------
+coverage/
+jacoco.exec
+target/site/jacoco/
+
+# ---------- Docker / local infra ----------
+docker-compose.override.yml
+docker-compose.local.yml
+data/
