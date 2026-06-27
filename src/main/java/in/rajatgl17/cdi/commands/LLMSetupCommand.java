@@ -1,11 +1,13 @@
-package in.rajatgl17.cdi;
+package in.rajatgl17.cdi.commands;
 
+import in.rajatgl17.cdi.model.ChatSession;
 import lombok.AllArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.shell.core.command.annotation.Argument;
 import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.jline.tui.component.context.ComponentContext;
 import org.springframework.shell.jline.tui.component.flow.ComponentFlow;
@@ -17,6 +19,8 @@ public class LLMSetupCommand {
 
     private static final String DEFAULT_BASE_URL = "https://api.openai.com";
     private static final String DEFAULT_MODEL = "gpt-4o-mini";
+    private static final String DEFAULT_KEY = "";
+
     private static final String QUESTION = "Reply with exactly: OK";
     public static final String BASE_URL = "baseUrl";
     public static final String API_KEY = "apiKey";
@@ -24,6 +28,7 @@ public class LLMSetupCommand {
 
     private final ObjectProvider<ComponentFlow.Builder> flowBuilderProvider;
     private final ChatSession session;
+    private final ChatMemory chatMemory;
 
     @Command(name = "llm-setup",
             description = "Configure application against an OpenAI-compatible endpoint and validate it")
@@ -35,7 +40,7 @@ public class LLMSetupCommand {
                 .and()
                     .withStringInput(API_KEY)
                     .name("API key (leave blank for no-auth endpoints)")
-                    .defaultValue("")
+                    .defaultValue(DEFAULT_KEY)
                     .maskCharacter('*')
                 .and()
                     .withStringInput(MODEL)
@@ -56,7 +61,15 @@ public class LLMSetupCommand {
                     .apiKey(apiKey)
                     .model(model)
                     .build();
-            ChatClient chatClient = ChatClient.create(OpenAiChatModel.builder().options(options).build());
+            ChatClient chatClient = ChatClient
+                    .builder(OpenAiChatModel
+                            .builder()
+                            .options(options)
+                            .build())
+                    .defaultAdvisors(MessageChatMemoryAdvisor
+                            .builder(chatMemory)
+                            .build())
+                    .build();
 
             String reply = chatClient.prompt()
                     .user(QUESTION)

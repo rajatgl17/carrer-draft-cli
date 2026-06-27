@@ -1,4 +1,4 @@
-package in.rajatgl17.cdi;
+package in.rajatgl17.cdi.model;
 
 import lombok.Getter;
 import org.springframework.ai.chat.client.ChatClient;
