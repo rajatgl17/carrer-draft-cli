@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class CarrerDraftCliApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(CarrerDraftCliApplication.class, args);
-	}
+    static void main(String[] args) {
+        SpringApplication.run(CarrerDraftCliApplication.class, args);
+    }
 
 }

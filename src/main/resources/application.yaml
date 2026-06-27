@@ -1,3 +1,18 @@
 spring:
   application:
     name: carrer-draft-cli
+
+  shell:
+    interactive:
+      enabled: true
+
+  ai:
+    # The OpenAI starter would otherwise eagerly build clients
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none

@@ -107,3 +107,7 @@ target/site/jacoco/
 docker-compose.override.yml
 docker-compose.local.yml
 data/
+
+# ---------- Other ----------
+.sdkmanrc
+.codegraph
