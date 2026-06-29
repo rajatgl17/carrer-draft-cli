@@ -112,3 +112,4 @@ data/
 .sdkmanrc
 .codegraph/
 .tools/
+graphify-out/

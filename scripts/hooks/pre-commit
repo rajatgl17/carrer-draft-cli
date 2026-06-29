@@ -39,7 +39,7 @@ if [ ! -x "$GITLEAKS_BIN" ]; then
 fi
 
 #Run scan
-"$GITLEAKS_BIN" git --pre-commit --staged --no-banner --redact=100 --verbose .
+"$GITLEAKS_BIN" git --no-banner --redact=100 --verbose .
 RESULT=$?
 
 if [ $RESULT -ne 0 ]; then

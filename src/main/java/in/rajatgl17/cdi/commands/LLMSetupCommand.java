@@ -66,9 +66,10 @@ public class LLMSetupCommand {
                             .builder()
                             .options(options)
                             .build())
-                    .defaultAdvisors(MessageChatMemoryAdvisor
-                            .builder(chatMemory)
-                            .build())
+                    .defaultAdvisors(a -> a
+                            .advisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                            .param(ChatMemory.CONVERSATION_ID, "default")
+                    )
                     .build();
 
             String reply = chatClient.prompt()
